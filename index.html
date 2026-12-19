@@ -166,6 +166,29 @@ html, body {
   .wrap { max-width: 1120px; }
   .list-grid { grid-template-columns: 1fr 1fr 1fr; }
 }
+
+.toast-pop {
+  position: fixed;
+  left: 50%;
+  bottom: calc(28px + env(safe-area-inset-bottom));
+  transform: translateX(-50%) translateY(16px);
+  background: var(--key);
+  color: var(--on-key);
+  padding: 12px 20px;
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 600;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.22);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 180ms ease-out, transform 180ms ease-out;
+  z-index: 999;
+  white-space: nowrap;
+}
+.toast-pop.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
 </style>
 </head>
 <body>
@@ -483,6 +506,11 @@ document.getElementById('copyScoresBtn').addEventListener('click', async () => {
   }
   const note = document.getElementById('syncNote');
   note.textContent = `클립보드에 ${scores.length}건 복사 완료! 피클에 붙여넣기 하세요.`;
+  const pop = document.getElementById('toastPop');
+  pop.textContent = `✅ ${scores.length}건 복사됐어요!`;
+  pop.classList.add('show');
+  clearTimeout(window.__floraToastTimer);
+  window.__floraToastTimer = setTimeout(() => pop.classList.remove('show'), 2200);
 });
 document.getElementById('exportJsonBtn').addEventListener('click', () => {
   const map = {};
@@ -503,5 +531,6 @@ document.getElementById('resetLocalBtn').addEventListener('click', () => {
 loadRemoteScores();
 
 </script>
+<div class="toast-pop" id="toastPop" role="status" aria-live="polite"></div>
 </body>
 </html>
