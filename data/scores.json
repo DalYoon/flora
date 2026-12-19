@@ -1,0 +1,32 @@
+{
+  "updated_at": "2026-12-19",
+  "scale": 10,
+  "purchase_intent_min": 7,
+  "scores": {
+    "astrolepis-integerrima": 10,
+    "cosentinia-vellea": 10,
+    "lecanopteris-sinuosa": 10,
+    "microgramma-bifrons": 10,
+    "myriopteris-rufa": 10,
+    "selliguea-albidosquamata": 10,
+    "bommeria-hispida": 9,
+    "microsorum-musifolium": 9,
+    "microsorum-thailandicum": 9,
+    "phlebodium-decumanum": 9,
+    "pyrrosia-sheareri": 9,
+    "asplenium-ceterach": 8,
+    "astrolepis-sinuata": 8,
+    "lecanopteris-deparioides": 8,
+    "lecanopteris-luzonensis": 8,
+    "notholaena-candida": 8,
+    "paragymnopteris-marantae": 8,
+    "selliguea-hastata": 8,
+    "asplenium-dalhousieae": 7,
+    "myriopteris-lanosa": 7,
+    "pleopeltis-polypodioides": 7,
+    "lepisorus-spicatus": 6,
+    "microsorum-pustulatum": 6,
+    "pyrrosia-longifolia": 5,
+    "pyrrosia-polydactyla": 5
+  }
+}
