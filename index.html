@@ -189,6 +189,114 @@ html, body {
   opacity: 1;
   transform: translateX(-50%) translateY(0);
 }
+
+.search-row {
+  display: flex;
+  gap: 8px;
+  margin-top: 14px;
+}
+.search-row .search-input { flex: 1; margin-top: 0; }
+.explorer-btn {
+  flex: 0 0 auto;
+  height: 44px;
+  padding: 0 14px;
+  border: none;
+  border-radius: var(--radius-inner);
+  background: var(--fill);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+.explorer-btn.open {
+  background: var(--key);
+  color: var(--on-key);
+}
+.explorer-panel {
+  margin-top: 12px;
+  padding: 14px;
+  border-radius: 16px;
+  background: var(--fill);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-height: 60vh;
+  overflow-y: auto;
+}
+.exp-group-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6px 8px;
+  border: none;
+  border-radius: 10px;
+  background: var(--card);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  width: 100%;
+  text-align: left;
+  cursor: pointer;
+}
+.exp-group-meta {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--quiet);
+}
+.exp-fam-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 6px;
+  padding-left: 10px;
+}
+.exp-fam-row {
+  background: var(--card);
+  border-radius: 12px;
+  padding: 8px 10px;
+}
+.exp-fam-btn {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  border: none;
+  background: none;
+  padding: 0;
+  color: var(--text);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  text-align: left;
+}
+.exp-gen-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-top: 6px;
+}
+.exp-gen-btn {
+  border: none;
+  border-radius: 999px;
+  background: var(--fill);
+  color: var(--quiet);
+  font-family: inherit;
+  font-size: 11px;
+  font-style: italic;
+  font-weight: 500;
+  padding: 3px 9px;
+  cursor: pointer;
+}
+.exp-gen-btn span { font-style: normal; opacity: 0.8; margin-left: 2px; }
+.exp-gen-btn:hover, .exp-gen-btn:active { background: var(--key); color: var(--on-key); }
+.chip.owned-chip.active { background: #1E7E4E; color: #FFFFFF; }
 </style>
 </head>
 <body>
@@ -205,10 +313,12 @@ html, body {
     </div>
     <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
     <div style="margin-top:12px;"><div class="export-bar"><button type="button" class="send-btn" id="copyScoresBtn">점수 복사 (피클에 전달)</button><button type="button" class="sec-btn" id="exportJsonBtn">JSON 저장</button><button type="button" class="sec-btn hidden" id="resetLocalBtn">로컬 초기화</button></div><div class="sync-note" id="syncNote">원본: data/scores.json</div></div>
-    <div class="search-wrap">
+    <div class="search-row">
       <input class="search-input" id="searchInput" type="search" placeholder="학명, 한국 이름, 목·과·속, 특징, 구매처 검색">
+      <button type="button" class="explorer-btn" id="explorerToggle" aria-expanded="false">분류 탐색</button>
     </div>
-    <div class="filters-scroll" id="t1Bar"><button type="button" class="chip active" data-t1="all">전체</button><button type="button" class="chip" data-t1="unrated">미평가</button><button type="button" class="chip" data-t1="high">7점+ 구매의지</button><button type="button" class="chip" data-t1="fern">양치식물</button><button type="button" class="chip" data-t1="lyco">석송식물</button><button type="button" class="chip" data-t1="angio">속씨식물</button></div>
+    <div class="explorer-panel hidden" id="explorerPanel"></div>
+    <div class="filters-scroll" id="t1Bar"><button type="button" class="chip active" data-t1="all">전체</button><button type="button" class="chip" data-t1="unrated">미평가</button><button type="button" class="chip" data-t1="high">7점+ 구매의지</button><button type="button" class="chip owned-chip" data-t1="owned">보유 중</button><button type="button" class="chip" data-t1="fern">양치식물</button><button type="button" class="chip" data-t1="lyco">석송식물</button><button type="button" class="chip" data-t1="angio">속씨식물</button></div>
     <div id="t2Wrap"><div class="cascade-row hidden" data-t2-row="fern"><button type="button" class="sub-chip active" data-t2-group="fern" data-t2="all">전체 과</button><button type="button" class="sub-chip" data-t2-group="fern" data-t2="Pteridaceae">봉의꼬리과</button><button type="button" class="sub-chip" data-t2-group="fern" data-t2="Aspleniaceae">꼬리고사리과</button><button type="button" class="sub-chip" data-t2-group="fern" data-t2="Polypodiaceae">고란초과</button><button type="button" class="sub-chip" data-t2-group="fern" data-t2="Davalliaceae">넉줄고사리과</button><button type="button" class="sub-chip" data-t2-group="fern" data-t2="Dryopteridaceae">면마과</button><button type="button" class="sub-chip" data-t2-group="fern" data-t2="Blechnaceae">새깃아재비과</button><button type="button" class="sub-chip" data-t2-group="fern" data-t2="Dicksoniaceae">딕소니아과</button><button type="button" class="sub-chip" data-t2-group="fern" data-t2="Cyatheaceae">헤고과</button><button type="button" class="sub-chip" data-t2-group="fern" data-t2="Marattiaceae">용비늘고사리과</button><button type="button" class="sub-chip" data-t2-group="fern" data-t2="Nephrolepidaceae">줄고사리과</button></div><div class="cascade-row hidden" data-t2-row="lyco"><button type="button" class="sub-chip active" data-t2-group="lyco" data-t2="all">전체 과</button><button type="button" class="sub-chip" data-t2-group="lyco" data-t2="Selaginellaceae">부처손과</button></div><div class="cascade-row hidden" data-t2-row="angio"><button type="button" class="sub-chip active" data-t2-group="angio" data-t2="all">전체 과</button><button type="button" class="sub-chip" data-t2-group="angio" data-t2="Rubiaceae">꼭두서니과</button><button type="button" class="sub-chip" data-t2-group="angio" data-t2="Apocynaceae">협죽도과</button><button type="button" class="sub-chip" data-t2-group="angio" data-t2="Cactaceae">선인장과</button><button type="button" class="sub-chip" data-t2-group="angio" data-t2="Aizoaceae">석류풀과</button><button type="button" class="sub-chip" data-t2-group="angio" data-t2="Euphorbiaceae">대극과</button><button type="button" class="sub-chip" data-t2-group="angio" data-t2="Asphodelaceae">아스포델루스과</button><button type="button" class="sub-chip" data-t2-group="angio" data-t2="Asparagaceae">아스파라거스과</button><button type="button" class="sub-chip" data-t2-group="angio" data-t2="Bromeliaceae">파인애플과</button><button type="button" class="sub-chip" data-t2-group="angio" data-t2="Asteraceae">국화과</button><button type="button" class="sub-chip" data-t2-group="angio" data-t2="Urticaceae">쐐기풀과</button><button type="button" class="sub-chip" data-t2-group="angio" data-t2="Aponogetonaceae">아포노게톤과</button><button type="button" class="sub-chip" data-t2-group="angio" data-t2="Araceae">천남성과</button><button type="button" class="sub-chip" data-t2-group="angio" data-t2="Begoniaceae">베고니아과</button><button type="button" class="sub-chip" data-t2-group="angio" data-t2="Primulaceae">앵초과</button><button type="button" class="sub-chip" data-t2-group="angio" data-t2="Araliaceae">두릅나무과</button></div></div>
     <div id="t3Wrap"><div class="cascade-row hidden" data-t3-row="Dryopteridaceae"><button type="button" class="sub-chip gen-chip active" data-t3-fam="Dryopteridaceae" data-t3="all">전체 속</button><button type="button" class="sub-chip gen-chip" data-t3-fam="Dryopteridaceae" data-t3="Elaphoglossum"><i>Elaphoglossum</i></button><button type="button" class="sub-chip gen-chip" data-t3-fam="Dryopteridaceae" data-t3="Ctenitis"><i>Ctenitis</i></button><button type="button" class="sub-chip gen-chip" data-t3-fam="Dryopteridaceae" data-t3="Arachniodes"><i>Arachniodes</i></button></div><div class="cascade-row hidden" data-t3-row="Pteridaceae"><button type="button" class="sub-chip gen-chip active" data-t3-fam="Pteridaceae" data-t3="all">전체 속</button><button type="button" class="sub-chip gen-chip" data-t3-fam="Pteridaceae" data-t3="Astrolepis"><i>Astrolepis</i></button><button type="button" class="sub-chip gen-chip" data-t3-fam="Pteridaceae" data-t3="Cosentinia"><i>Cosentinia</i></button><button type="button" class="sub-chip gen-chip" data-t3-fam="Pteridaceae" data-t3="Myriopteris"><i>Myriopteris</i></button><button type="button" class="sub-chip gen-chip" data-t3-fam="Pteridaceae" data-t3="Paragymnopteris"><i>Paragymnopteris</i></button><button type="button" class="sub-chip gen-chip" data-t3-fam="Pteridaceae" data-t3="Notholaena"><i>Notholaena</i></button><button type="button" class="sub-chip gen-chip" data-t3-fam="Pteridaceae" data-t3="Bommeria"><i>Bommeria</i></button></div><div class="cascade-row hidden" data-t3-row="Polypodiaceae"><button type="button" class="sub-chip gen-chip active" data-t3-fam="Polypodiaceae" data-t3="all">전체 속</button><button type="button" class="sub-chip gen-chip" data-t3-fam="Polypodiaceae" data-t3="Pleopeltis"><i>Pleopeltis</i></button><button type="button" class="sub-chip gen-chip" data-t3-fam="Polypodiaceae" data-t3="Pyrrosia"><i>Pyrrosia</i></button><button type="button" class="sub-chip gen-chip" data-t3-fam="Polypodiaceae" data-t3="Selliguea"><i>Selliguea</i></button><button type="button" class="sub-chip gen-chip" data-t3-fam="Polypodiaceae" data-t3="Lepisorus"><i>Lepisorus</i></button><button type="button" class="sub-chip gen-chip" data-t3-fam="Polypodiaceae" data-t3="Microgramma"><i>Microgramma</i></button><button type="button" class="sub-chip gen-chip" data-t3-fam="Polypodiaceae" data-t3="Lecanopteris"><i>Lecanopteris</i></button><button type="button" class="sub-chip gen-chip" data-t3-fam="Polypodiaceae" data-t3="Microsorum"><i>Microsorum</i></button><button type="button" class="sub-chip gen-chip" data-t3-fam="Polypodiaceae" data-t3="Phlebodium"><i>Phlebodium</i></button><button type="button" class="sub-chip gen-chip" data-t3-fam="Polypodiaceae" data-t3="Phymatosorus"><i>Phymatosorus</i></button><button type="button" class="sub-chip gen-chip" data-t3-fam="Polypodiaceae" data-t3="Niphidium"><i>Niphidium</i></button><button type="button" class="sub-chip gen-chip" data-t3-fam="Polypodiaceae" data-t3="Campyloneurum"><i>Campyloneurum</i></button><button type="button" class="sub-chip gen-chip" data-t3-fam="Polypodiaceae" data-t3="Aglaomorpha"><i>Aglaomorpha</i></button><button type="button" class="sub-chip gen-chip" data-t3-fam="Polypodiaceae" data-t3="Drynaria"><i>Drynaria</i></button><button type="button" class="sub-chip gen-chip" data-t3-fam="Polypodiaceae" data-t3="Platycerium"><i>Platycerium</i></button></div><div class="cascade-row hidden" data-t3-row="Blechnaceae"><button type="button" class="sub-chip gen-chip active" data-t3-fam="Blechnaceae" data-t3="all">전체 속</button><button type="button" class="sub-chip gen-chip" data-t3-fam="Blechnaceae" data-t3="Blechnum"><i>Blechnum</i></button><button type="button" class="sub-chip gen-chip" data-t3-fam="Blechnaceae" data-t3="Lomariocycas"><i>Lomariocycas</i></button><button type="button" class="sub-chip gen-chip" data-t3-fam="Blechnaceae" data-t3="Sadleria"><i>Sadleria</i></button><button type="button" class="sub-chip gen-chip" data-t3-fam="Blechnaceae" data-t3="Woodwardia"><i>Woodwardia</i></button></div><div class="cascade-row hidden" data-t3-row="Cyatheaceae"><button type="button" class="sub-chip gen-chip active" data-t3-fam="Cyatheaceae" data-t3="all">전체 속</button><button type="button" class="sub-chip gen-chip" data-t3-fam="Cyatheaceae" data-t3="Cyathea"><i>Cyathea</i></button><button type="button" class="sub-chip gen-chip" data-t3-fam="Cyatheaceae" data-t3="Sphaeropteris"><i>Sphaeropteris</i></button><button type="button" class="sub-chip gen-chip" data-t3-fam="Cyatheaceae" data-t3="Gymnosphaera"><i>Gymnosphaera</i></button><button type="button" class="sub-chip gen-chip" data-t3-fam="Cyatheaceae" data-t3="Alsophila"><i>Alsophila</i></button></div><div class="cascade-row hidden" data-t3-row="Marattiaceae"><button type="button" class="sub-chip gen-chip active" data-t3-fam="Marattiaceae" data-t3="all">전체 속</button><button type="button" class="sub-chip gen-chip" data-t3-fam="Marattiaceae" data-t3="Ptisana"><i>Ptisana</i></button><button type="button" class="sub-chip gen-chip" data-t3-fam="Marattiaceae" data-t3="Angiopteris"><i>Angiopteris</i></button></div><div class="cascade-row hidden" data-t3-row="Rubiaceae"><button type="button" class="sub-chip gen-chip active" data-t3-fam="Rubiaceae" data-t3="all">전체 속</button><button type="button" class="sub-chip gen-chip" data-t3-fam="Rubiaceae" data-t3="Myrmecodia"><i>Myrmecodia</i></button><button type="button" class="sub-chip gen-chip" data-t3-fam="Rubiaceae" data-t3="Hydnophytum"><i>Hydnophytum</i></button><button type="button" class="sub-chip gen-chip" data-t3-fam="Rubiaceae" data-t3="Argostemma"><i>Argostemma</i></button></div><div class="cascade-row hidden" data-t3-row="Cactaceae"><button type="button" class="sub-chip gen-chip active" data-t3-fam="Cactaceae" data-t3="all">전체 속</button><button type="button" class="sub-chip gen-chip" data-t3-fam="Cactaceae" data-t3="Strophocactus"><i>Strophocactus</i></button><button type="button" class="sub-chip gen-chip" data-t3-fam="Cactaceae" data-t3="Deamia"><i>Deamia</i></button></div><div class="cascade-row hidden" data-t3-row="Asphodelaceae"><button type="button" class="sub-chip gen-chip active" data-t3-fam="Asphodelaceae" data-t3="all">전체 속</button><button type="button" class="sub-chip gen-chip" data-t3-fam="Asphodelaceae" data-t3="Aloe"><i>Aloe</i></button><button type="button" class="sub-chip gen-chip" data-t3-fam="Asphodelaceae" data-t3="Xanthorrhoea"><i>Xanthorrhoea</i></button></div><div class="cascade-row hidden" data-t3-row="Asparagaceae"><button type="button" class="sub-chip gen-chip active" data-t3-fam="Asparagaceae" data-t3="all">전체 속</button><button type="button" class="sub-chip gen-chip" data-t3-fam="Asparagaceae" data-t3="Agave"><i>Agave</i></button><button type="button" class="sub-chip gen-chip" data-t3-fam="Asparagaceae" data-t3="Yucca"><i>Yucca</i></button></div><div class="cascade-row hidden" data-t3-row="Asteraceae"><button type="button" class="sub-chip gen-chip active" data-t3-fam="Asteraceae" data-t3="all">전체 속</button><button type="button" class="sub-chip gen-chip" data-t3-fam="Asteraceae" data-t3="Dendrosenecio"><i>Dendrosenecio</i></button><button type="button" class="sub-chip gen-chip" data-t3-fam="Asteraceae" data-t3="Espeletia"><i>Espeletia</i></button></div><div class="cascade-row hidden" data-t3-row="Cactaceae"><button type="button" class="sub-chip gen-chip active" data-t3-fam="Cactaceae" data-t3="all">전체 속</button><button type="button" class="sub-chip gen-chip" data-t3-fam="Cactaceae" data-t3="Strophocactus"><i>Strophocactus</i></button><button type="button" class="sub-chip gen-chip" data-t3-fam="Cactaceae" data-t3="Deamia"><i>Deamia</i></button><button type="button" class="sub-chip gen-chip" data-t3-fam="Cactaceae" data-t3="Parodia"><i>Parodia</i></button><button type="button" class="sub-chip gen-chip" data-t3-fam="Cactaceae" data-t3="Cleistocactus"><i>Cleistocactus</i></button></div></div>
   </div>
@@ -434,6 +544,7 @@ function applyFilters() {
     let ok = true;
     if (t1 === 'unrated') ok = (r === 0);
     else if (t1 === 'high') ok = (r >= 7);
+    else if (t1 === 'owned') ok = !!card.querySelector('.tag.owned');
     else if (t1 !== 'all') {
       if (card.dataset.group !== t1) ok = false;
       else if (t2 !== 'all' && card.dataset.family !== t2) ok = false;
@@ -538,6 +649,107 @@ document.getElementById('resetLocalBtn').addEventListener('click', () => {
   }
   cards.forEach(syncCardButtons); updateStats(); applyFilters(); updateSyncNote();
 });
+
+const explorerToggle = document.getElementById('explorerToggle');
+const explorerPanel = document.getElementById('explorerPanel');
+
+function buildExplorer() {
+  const groups = {};
+  const gOrder = ['fern', 'lyco', 'angio'];
+  const gLabels = { fern: '양치식물 (Polypodiopsida)', lyco: '석송식물 (Lycopodiopsida)', angio: '속씨식물 (Angiosperms)' };
+
+  for (const sec of sections) {
+    const gk = sec.dataset.group;
+    const fk = sec.dataset.family;
+    const titleEl = sec.querySelector('.section-title');
+    const famLabel = titleEl ? titleEl.textContent.split('›').pop().trim() : fk;
+    groups[gk] = groups[gk] || { total: 0, rated: 0, sum: 0, fams: {} };
+    groups[gk].fams[fk] = { label: famLabel, total: 0, rated: 0, sum: 0, genera: {} };
+  }
+
+  for (const card of cards) {
+    const gk = card.dataset.group;
+    const fk = card.dataset.family;
+    const gen = card.dataset.genus;
+    const r = getRating(card.dataset.id);
+    if (!groups[gk] || !groups[gk].fams[fk]) continue;
+    groups[gk].total++;
+    groups[gk].fams[fk].total++;
+    groups[gk].fams[fk].genera[gen] = (groups[gk].fams[fk].genera[gen] || 0) + 1;
+    if (r > 0) {
+      groups[gk].rated++; groups[gk].sum += r;
+      groups[gk].fams[fk].rated++; groups[gk].fams[fk].sum += r;
+    }
+  }
+
+  explorerPanel.innerHTML = '';
+  for (const gk of gOrder) {
+    const g = groups[gk];
+    if (!g) continue;
+    const gWrap = document.createElement('div');
+    const gAvg = g.rated ? ` · 평균 ${(g.sum / g.rated).toFixed(1)}` : '';
+    const gBtn = document.createElement('button');
+    gBtn.type = 'button';
+    gBtn.className = 'exp-group-head';
+    gBtn.innerHTML = `<span>${gLabels[gk] || gk}</span><span class="exp-group-meta">${g.total}종${gAvg}</span>`;
+    gBtn.addEventListener('click', () => jumpFilter(gk, 'all', 'all'));
+    gWrap.appendChild(gBtn);
+
+    const famList = document.createElement('div');
+    famList.className = 'exp-fam-list';
+    for (const [fk, f] of Object.entries(g.fams)) {
+      const fRow = document.createElement('div');
+      fRow.className = 'exp-fam-row';
+      const fAvg = f.rated ? ` · ${(f.sum / f.rated).toFixed(1)}점` : '';
+      const fBtn = document.createElement('button');
+      fBtn.type = 'button';
+      fBtn.className = 'exp-fam-btn';
+      fBtn.innerHTML = `<span>${f.label}</span><span class="exp-group-meta">${f.total}종${fAvg}</span>`;
+      fBtn.addEventListener('click', () => jumpFilter(gk, fk, 'all'));
+      fRow.appendChild(fBtn);
+
+      const gens = Object.entries(f.genera);
+      if (gens.length > 0) {
+        const gRow = document.createElement('div');
+        gRow.className = 'exp-gen-wrap';
+        for (const [gen, cnt] of gens) {
+          const b = document.createElement('button');
+          b.type = 'button';
+          b.className = 'exp-gen-btn';
+          b.innerHTML = `${gen}<span>${cnt}</span>`;
+          b.addEventListener('click', () => jumpFilter(gk, fk, gen));
+          gRow.appendChild(b);
+        }
+        fRow.appendChild(gRow);
+      }
+      famList.appendChild(fRow);
+    }
+    gWrap.appendChild(famList);
+    explorerPanel.appendChild(gWrap);
+  }
+}
+
+function jumpFilter(nextT1, nextT2, nextT3) {
+  t1 = nextT1; t2 = nextT2; t3 = nextT3;
+  sessionStorage.setItem('ptx_t1', t1);
+  sessionStorage.setItem('ptx_t2', t2);
+  sessionStorage.setItem('ptx_t3', t3);
+  explorerPanel.classList.add('hidden');
+  explorerToggle.classList.remove('open');
+  explorerToggle.setAttribute('aria-expanded', 'false');
+  syncChips();
+  applyFilters();
+  document.getElementById('contentArea').scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+explorerToggle.addEventListener('click', () => {
+  const willOpen = explorerPanel.classList.contains('hidden');
+  if (willOpen) buildExplorer();
+  explorerPanel.classList.toggle('hidden', !willOpen);
+  explorerToggle.classList.toggle('open', willOpen);
+  explorerToggle.setAttribute('aria-expanded', String(willOpen));
+});
+
 loadRemoteScores();
 
 </script>
