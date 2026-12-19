@@ -1,7 +1,7 @@
 {
-  "updated_at": "2026-12-19T22:22:00+09:00",
+  "updated_at": "2026-12-20T08:30:00+09:00",
   "scale": 10,
-  "buy_intent_threshold": 7,
+  "buy_threshold": 7,
   "scores": {
     "actiniopteris-australis": 6,
     "actiniopteris-semiflabellata": 6,
@@ -52,6 +52,7 @@
     "blechnum-cycadifolia": 10,
     "blechnum-obtusatum": 10,
     "bommeria-hispida": 9,
+    "bulbophyllum-graveolens": 4,
     "campyloneurum-phyllitidis": 9,
     "cheilanthes-distans": 7,
     "cheilanthes-leucopoda": 8,
@@ -87,6 +88,9 @@
     "euphorbia-royleana": 6,
     "gymnosphaera-rebeccae": 7,
     "heptapleurum-arboricola": 4,
+    "hoya-caudata-silver-aceh": 10,
+    "hoya-clemensiorum-black-splash": 10,
+    "hoya-versteegii": 8,
     "hydnophytum-formicarum": 8,
     "labisia-sp-kalimantan": 5,
     "lecanopteris-deparioides": 8,
