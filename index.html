@@ -297,7 +297,17 @@ html, body {
 .exp-gen-btn span { font-style: normal; opacity: 0.8; margin-left: 2px; }
 .exp-gen-btn:hover, .exp-gen-btn:active { background: var(--key); color: var(--on-key); }
 .chip.owned-chip.active { background: #1E7E4E; color: #FFFFFF; }
-</style>
+
+    .theme-bar-wrap { margin-bottom: 10px; padding: 9px 10px; background: #fff; border: 1px solid var(--border, #e5e7eb); border-radius: 12px; }
+    .theme-label { font-size: 11px; font-weight: 700; color: #64748b; margin-bottom: 6px; letter-spacing: 0.02em; }
+    .theme-chips { display: flex; gap: 6px; flex-wrap: wrap; }
+    .theme-chip { border: 1px solid #cbd5e1; background: #f8fafc; color: #334155; font-size: 12.5px; font-weight: 600; padding: 5px 10px; border-radius: 999px; cursor: pointer; }
+    .theme-chip.active { background: #0f766e; border-color: #0f766e; color: #fff; }
+    .theme-sub-row { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 7px; padding-top: 7px; border-top: 1px dashed #e2e8f0; }
+    .theme-sub-chip { border: 1px solid #cbd5e1; background: #fff; color: #475569; font-size: 12px; font-weight: 600; padding: 4px 9px; border-radius: 999px; cursor: pointer; }
+    .theme-sub-chip.active { background: #14b8a6; border-color: #14b8a6; color: #fff; }
+    .theme-chip .cnt, .theme-sub-chip .cnt { opacity: 0.72; font-weight: 500; margin-left: 3px; font-size: 11px; }
+  </style>
 </head>
 <body>
 <div class="wrap">
@@ -318,6 +328,25 @@ html, body {
       <button type="button" class="explorer-btn" id="explorerToggle" aria-expanded="false">분류 탐색</button>
     </div>
     <div class="explorer-panel hidden" id="explorerPanel"></div>
+    <div class="theme-bar-wrap" id="themeWrap">
+      <div class="theme-label">빠른 테마 필터</div>
+      <div class="theme-chips" id="themeBar">
+        <button type="button" class="theme-chip active" data-theme="all">전체</button>
+        <button type="button" class="theme-chip" data-theme="aloe">알로에<span class="cnt" data-theme-cnt="aloe"></span></button>
+        <button type="button" class="theme-chip" data-theme="fern">고사리<span class="cnt" data-theme-cnt="fern"></span></button>
+        <button type="button" class="theme-chip" data-theme="hoya">디스키디아·호야<span class="cnt" data-theme-cnt="hoya"></span></button>
+        <button type="button" class="theme-chip" data-theme="succulent">다육·선인장<span class="cnt" data-theme-cnt="succulent"></span></button>
+        <button type="button" class="theme-chip" data-theme="other">기타<span class="cnt" data-theme-cnt="other"></span></button>
+      </div>
+      <div class="theme-sub-row hidden" id="themeFernSub">
+        <button type="button" class="theme-sub-chip active" data-tsub="all">전체 고사리</button>
+        <button type="button" class="theme-sub-chip" data-tsub="rock">바위·건조<span class="cnt" data-tsub-cnt="rock"></span></button>
+        <button type="button" class="theme-sub-chip" data-tsub="tree">나무고사리<span class="cnt" data-tsub-cnt="tree"></span></button>
+        <button type="button" class="theme-sub-chip" data-tsub="platy">박쥐란<span class="cnt" data-tsub-cnt="platy"></span></button>
+        <button type="button" class="theme-sub-chip" data-tsub="epiphyte">착생·개미<span class="cnt" data-tsub-cnt="epiphyte"></span></button>
+        <button type="button" class="theme-sub-chip" data-tsub="other-fern">기타 고사리<span class="cnt" data-tsub-cnt="other-fern"></span></button>
+      </div>
+    </div>
     <div class="filters-scroll" id="t1Bar"><button type="button" class="chip active" data-t1="all">전체</button><button type="button" class="chip" data-t1="unrated">미평가</button><button type="button" class="chip" data-t1="high">7점+ 구매의지</button><button type="button" class="chip owned-chip" data-t1="owned">보유 중</button><button type="button" class="chip" data-t1="fern">양치식물</button><button type="button" class="chip" data-t1="lyco">석송식물</button><button type="button" class="chip" data-t1="angio">속씨식물</button></div>
     <div id="t2Wrap"><div class="cascade-row hidden" data-t2-row="fern"><button type="button" class="sub-chip active" data-t2-group="fern" data-t2="all">전체 과</button><button type="button" class="sub-chip" data-t2-group="fern" data-t2="Pteridaceae">봉의꼬리과</button><button type="button" class="sub-chip" data-t2-group="fern" data-t2="Aspleniaceae">꼬리고사리과</button><button type="button" class="sub-chip" data-t2-group="fern" data-t2="Polypodiaceae">고란초과</button><button type="button" class="sub-chip" data-t2-group="fern" data-t2="Davalliaceae">넉줄고사리과</button><button type="button" class="sub-chip" data-t2-group="fern" data-t2="Dryopteridaceae">면마과</button><button type="button" class="sub-chip" data-t2-group="fern" data-t2="Blechnaceae">새깃아재비과</button><button type="button" class="sub-chip" data-t2-group="fern" data-t2="Dicksoniaceae">딕소니아과</button><button type="button" class="sub-chip" data-t2-group="fern" data-t2="Cyatheaceae">헤고과</button><button type="button" class="sub-chip" data-t2-group="fern" data-t2="Marattiaceae">용비늘고사리과</button><button type="button" class="sub-chip" data-t2-group="fern" data-t2="Nephrolepidaceae">줄고사리과</button></div><div class="cascade-row hidden" data-t2-row="lyco"><button type="button" class="sub-chip active" data-t2-group="lyco" data-t2="all">전체 과</button><button type="button" class="sub-chip" data-t2-group="lyco" data-t2="Selaginellaceae">부처손과</button></div><div class="cascade-row hidden" data-t2-row="angio"><button type="button" class="sub-chip active" data-t2-group="angio" data-t2="all">전체 과</button><button type="button" class="sub-chip" data-t2-group="angio" data-t2="Rubiaceae">꼭두서니과</button><button type="button" class="sub-chip" data-t2-group="angio" data-t2="Apocynaceae">협죽도과</button><button type="button" class="sub-chip" data-t2-group="angio" data-t2="Cactaceae">선인장과</button><button type="button" class="sub-chip" data-t2-group="angio" data-t2="Aizoaceae">석류풀과</button><button type="button" class="sub-chip" data-t2-group="angio" data-t2="Euphorbiaceae">대극과</button><button type="button" class="sub-chip" data-t2-group="angio" data-t2="Asphodelaceae">아스포델루스과</button><button type="button" class="sub-chip" data-t2-group="angio" data-t2="Asparagaceae">아스파라거스과</button><button type="button" class="sub-chip" data-t2-group="angio" data-t2="Bromeliaceae">파인애플과</button><button type="button" class="sub-chip" data-t2-group="angio" data-t2="Asteraceae">국화과</button><button type="button" class="sub-chip" data-t2-group="angio" data-t2="Urticaceae">쐐기풀과</button><button type="button" class="sub-chip" data-t2-group="angio" data-t2="Aponogetonaceae">아포노게톤과</button><button type="button" class="sub-chip" data-t2-group="angio" data-t2="Araceae">천남성과</button><button type="button" class="sub-chip" data-t2-group="angio" data-t2="Begoniaceae">베고니아과</button><button type="button" class="sub-chip" data-t2-group="angio" data-t2="Primulaceae">앵초과</button><button type="button" class="sub-chip" data-t2-group="angio" data-t2="Araliaceae">두릅나무과</button></div></div>
     <div id="t3Wrap"><div class="cascade-row hidden" data-t3-row="Dryopteridaceae"><button type="button" class="sub-chip gen-chip active" data-t3-fam="Dryopteridaceae" data-t3="all">전체 속</button><button type="button" class="sub-chip gen-chip" data-t3-fam="Dryopteridaceae" data-t3="Elaphoglossum"><i>Elaphoglossum</i></button><button type="button" class="sub-chip gen-chip" data-t3-fam="Dryopteridaceae" data-t3="Ctenitis"><i>Ctenitis</i></button><button type="button" class="sub-chip gen-chip" data-t3-fam="Dryopteridaceae" data-t3="Arachniodes"><i>Arachniodes</i></button></div><div class="cascade-row hidden" data-t3-row="Pteridaceae"><button type="button" class="sub-chip gen-chip active" data-t3-fam="Pteridaceae" data-t3="all">전체 속</button><button type="button" class="sub-chip gen-chip" data-t3-fam="Pteridaceae" data-t3="Astrolepis"><i>Astrolepis</i></button><button type="button" class="sub-chip gen-chip" data-t3-fam="Pteridaceae" data-t3="Cosentinia"><i>Cosentinia</i></button><button type="button" class="sub-chip gen-chip" data-t3-fam="Pteridaceae" data-t3="Myriopteris"><i>Myriopteris</i></button><button type="button" class="sub-chip gen-chip" data-t3-fam="Pteridaceae" data-t3="Paragymnopteris"><i>Paragymnopteris</i></button><button type="button" class="sub-chip gen-chip" data-t3-fam="Pteridaceae" data-t3="Notholaena"><i>Notholaena</i></button><button type="button" class="sub-chip gen-chip" data-t3-fam="Pteridaceae" data-t3="Bommeria"><i>Bommeria</i></button></div><div class="cascade-row hidden" data-t3-row="Polypodiaceae"><button type="button" class="sub-chip gen-chip active" data-t3-fam="Polypodiaceae" data-t3="all">전체 속</button><button type="button" class="sub-chip gen-chip" data-t3-fam="Polypodiaceae" data-t3="Pleopeltis"><i>Pleopeltis</i></button><button type="button" class="sub-chip gen-chip" data-t3-fam="Polypodiaceae" data-t3="Pyrrosia"><i>Pyrrosia</i></button><button type="button" class="sub-chip gen-chip" data-t3-fam="Polypodiaceae" data-t3="Selliguea"><i>Selliguea</i></button><button type="button" class="sub-chip gen-chip" data-t3-fam="Polypodiaceae" data-t3="Lepisorus"><i>Lepisorus</i></button><button type="button" class="sub-chip gen-chip" data-t3-fam="Polypodiaceae" data-t3="Microgramma"><i>Microgramma</i></button><button type="button" class="sub-chip gen-chip" data-t3-fam="Polypodiaceae" data-t3="Lecanopteris"><i>Lecanopteris</i></button><button type="button" class="sub-chip gen-chip" data-t3-fam="Polypodiaceae" data-t3="Microsorum"><i>Microsorum</i></button><button type="button" class="sub-chip gen-chip" data-t3-fam="Polypodiaceae" data-t3="Phlebodium"><i>Phlebodium</i></button><button type="button" class="sub-chip gen-chip" data-t3-fam="Polypodiaceae" data-t3="Phymatosorus"><i>Phymatosorus</i></button><button type="button" class="sub-chip gen-chip" data-t3-fam="Polypodiaceae" data-t3="Niphidium"><i>Niphidium</i></button><button type="button" class="sub-chip gen-chip" data-t3-fam="Polypodiaceae" data-t3="Campyloneurum"><i>Campyloneurum</i></button><button type="button" class="sub-chip gen-chip" data-t3-fam="Polypodiaceae" data-t3="Aglaomorpha"><i>Aglaomorpha</i></button><button type="button" class="sub-chip gen-chip" data-t3-fam="Polypodiaceae" data-t3="Drynaria"><i>Drynaria</i></button><button type="button" class="sub-chip gen-chip" data-t3-fam="Polypodiaceae" data-t3="Platycerium"><i>Platycerium</i></button></div><div class="cascade-row hidden" data-t3-row="Blechnaceae"><button type="button" class="sub-chip gen-chip active" data-t3-fam="Blechnaceae" data-t3="all">전체 속</button><button type="button" class="sub-chip gen-chip" data-t3-fam="Blechnaceae" data-t3="Blechnum"><i>Blechnum</i></button><button type="button" class="sub-chip gen-chip" data-t3-fam="Blechnaceae" data-t3="Lomariocycas"><i>Lomariocycas</i></button><button type="button" class="sub-chip gen-chip" data-t3-fam="Blechnaceae" data-t3="Sadleria"><i>Sadleria</i></button><button type="button" class="sub-chip gen-chip" data-t3-fam="Blechnaceae" data-t3="Woodwardia"><i>Woodwardia</i></button></div><div class="cascade-row hidden" data-t3-row="Cyatheaceae"><button type="button" class="sub-chip gen-chip active" data-t3-fam="Cyatheaceae" data-t3="all">전체 속</button><button type="button" class="sub-chip gen-chip" data-t3-fam="Cyatheaceae" data-t3="Cyathea"><i>Cyathea</i></button><button type="button" class="sub-chip gen-chip" data-t3-fam="Cyatheaceae" data-t3="Sphaeropteris"><i>Sphaeropteris</i></button><button type="button" class="sub-chip gen-chip" data-t3-fam="Cyatheaceae" data-t3="Gymnosphaera"><i>Gymnosphaera</i></button><button type="button" class="sub-chip gen-chip" data-t3-fam="Cyatheaceae" data-t3="Alsophila"><i>Alsophila</i></button></div><div class="cascade-row hidden" data-t3-row="Marattiaceae"><button type="button" class="sub-chip gen-chip active" data-t3-fam="Marattiaceae" data-t3="all">전체 속</button><button type="button" class="sub-chip gen-chip" data-t3-fam="Marattiaceae" data-t3="Ptisana"><i>Ptisana</i></button><button type="button" class="sub-chip gen-chip" data-t3-fam="Marattiaceae" data-t3="Angiopteris"><i>Angiopteris</i></button></div><div class="cascade-row hidden" data-t3-row="Rubiaceae"><button type="button" class="sub-chip gen-chip active" data-t3-fam="Rubiaceae" data-t3="all">전체 속</button><button type="button" class="sub-chip gen-chip" data-t3-fam="Rubiaceae" data-t3="Myrmecodia"><i>Myrmecodia</i></button><button type="button" class="sub-chip gen-chip" data-t3-fam="Rubiaceae" data-t3="Hydnophytum"><i>Hydnophytum</i></button><button type="button" class="sub-chip gen-chip" data-t3-fam="Rubiaceae" data-t3="Argostemma"><i>Argostemma</i></button></div><div class="cascade-row hidden" data-t3-row="Cactaceae"><button type="button" class="sub-chip gen-chip active" data-t3-fam="Cactaceae" data-t3="all">전체 속</button><button type="button" class="sub-chip gen-chip" data-t3-fam="Cactaceae" data-t3="Strophocactus"><i>Strophocactus</i></button><button type="button" class="sub-chip gen-chip" data-t3-fam="Cactaceae" data-t3="Deamia"><i>Deamia</i></button></div><div class="cascade-row hidden" data-t3-row="Asphodelaceae"><button type="button" class="sub-chip gen-chip active" data-t3-fam="Asphodelaceae" data-t3="all">전체 속</button><button type="button" class="sub-chip gen-chip" data-t3-fam="Asphodelaceae" data-t3="Aloe"><i>Aloe</i></button><button type="button" class="sub-chip gen-chip" data-t3-fam="Asphodelaceae" data-t3="Xanthorrhoea"><i>Xanthorrhoea</i></button></div><div class="cascade-row hidden" data-t3-row="Asparagaceae"><button type="button" class="sub-chip gen-chip active" data-t3-fam="Asparagaceae" data-t3="all">전체 속</button><button type="button" class="sub-chip gen-chip" data-t3-fam="Asparagaceae" data-t3="Agave"><i>Agave</i></button><button type="button" class="sub-chip gen-chip" data-t3-fam="Asparagaceae" data-t3="Yucca"><i>Yucca</i></button></div><div class="cascade-row hidden" data-t3-row="Asteraceae"><button type="button" class="sub-chip gen-chip active" data-t3-fam="Asteraceae" data-t3="all">전체 속</button><button type="button" class="sub-chip gen-chip" data-t3-fam="Asteraceae" data-t3="Dendrosenecio"><i>Dendrosenecio</i></button><button type="button" class="sub-chip gen-chip" data-t3-fam="Asteraceae" data-t3="Espeletia"><i>Espeletia</i></button></div><div class="cascade-row hidden" data-t3-row="Cactaceae"><button type="button" class="sub-chip gen-chip active" data-t3-fam="Cactaceae" data-t3="all">전체 속</button><button type="button" class="sub-chip gen-chip" data-t3-fam="Cactaceae" data-t3="Strophocactus"><i>Strophocactus</i></button><button type="button" class="sub-chip gen-chip" data-t3-fam="Cactaceae" data-t3="Deamia"><i>Deamia</i></button><button type="button" class="sub-chip gen-chip" data-t3-fam="Cactaceae" data-t3="Parodia"><i>Parodia</i></button><button type="button" class="sub-chip gen-chip" data-t3-fam="Cactaceae" data-t3="Cleistocactus"><i>Cleistocactus</i></button></div></div>
@@ -465,6 +494,105 @@ let t2 = sessionStorage.getItem('ptx_t2') || 'all';
 let t3 = sessionStorage.getItem('ptx_t3') || 'all';
 let searchQuery = '';
 
+let activeTheme = sessionStorage.getItem("ptx_theme") || "all";
+let activeThemeSub = sessionStorage.getItem("ptx_tsub") || "all";
+
+const TREE_FERN_IDS = new Set([
+  "blechnum-cycadifolia", "blechnum-obtusatum", "blechnum-buchtienii",
+  "lomariocycas-palmiformis", "sadleria-pallida"
+]);
+const ROCK_GENERA = new Set(["Pleopeltis", "Pyrrosia"]);
+const SUCCULENT_FAMS = new Set(["Cactaceae", "Aizoaceae", "Euphorbiaceae", "Asparagaceae", "Bromeliaceae", "Asteraceae"]);
+const EPIPHYTE_GENERA = new Set([
+  "Lecanopteris", "Microgramma", "Aglaomorpha", "Drynaria", "Selliguea",
+  "Davallia", "Elaphoglossum", "Lepisorus", "Microsorum", "Phlebodium",
+  "Phymatosorus", "Niphidium", "Campyloneurum"
+]);
+
+function getCardTheme(card) {
+  const id = card.dataset.id;
+  const g = card.dataset.group;
+  const fam = card.dataset.family;
+  const gen = card.dataset.genus;
+  if (gen === "Aloe") return { theme: "aloe", sub: "" };
+  if (g === "fern") {
+    if (fam === "Pteridaceae" || fam === "Aspleniaceae" || ROCK_GENERA.has(gen)) return { theme: "fern", sub: "rock" };
+    if (fam === "Cyatheaceae" || fam === "Dicksoniaceae" || fam === "Marattiaceae" || TREE_FERN_IDS.has(id)) return { theme: "fern", sub: "tree" };
+    if (gen === "Platycerium") return { theme: "fern", sub: "platy" };
+    if (EPIPHYTE_GENERA.has(gen)) return { theme: "fern", sub: "epiphyte" };
+    return { theme: "fern", sub: "other-fern" };
+  }
+  if (fam === "Apocynaceae") return { theme: "hoya", sub: "" };
+  if (SUCCULENT_FAMS.has(fam) || gen === "Xanthorrhoea") return { theme: "succulent", sub: "" };
+  return { theme: "other", sub: "" };
+}
+
+cards.forEach(card => {
+  const t = getCardTheme(card);
+  card.dataset.theme = t.theme;
+  card.dataset.tsub = t.sub;
+});
+
+function updateThemeCounts() {
+  const tc = {}, sc = {};
+  for (const card of cards) {
+    tc[card.dataset.theme] = (tc[card.dataset.theme] || 0) + 1;
+    if (card.dataset.tsub) sc[card.dataset.tsub] = (sc[card.dataset.tsub] || 0) + 1;
+  }
+  document.querySelectorAll("[data-theme-cnt]").forEach(el => {
+    const n = tc[el.dataset.themeCnt] || 0;
+    el.textContent = " " + n;
+  });
+  document.querySelectorAll("[data-tsub-cnt]").forEach(el => {
+    const n = sc[el.dataset.tsubCnt] || 0;
+    el.textContent = " " + n;
+  });
+}
+
+function syncThemeChips() {
+  document.querySelectorAll("#themeBar .theme-chip").forEach(b => {
+    b.classList.toggle("active", b.dataset.theme === activeTheme);
+  });
+  const subRow = document.getElementById("themeFernSub");
+  if (subRow) subRow.classList.toggle("hidden", activeTheme !== "fern");
+  document.querySelectorAll("#themeFernSub .theme-sub-chip").forEach(b => {
+    b.classList.toggle("active", b.dataset.tsub === activeThemeSub);
+  });
+}
+
+document.querySelectorAll("#themeBar .theme-chip").forEach(btn => {
+  btn.addEventListener("click", () => {
+    activeTheme = btn.dataset.theme;
+    activeThemeSub = "all";
+    sessionStorage.setItem("ptx_theme", activeTheme);
+    sessionStorage.setItem("ptx_tsub", activeThemeSub);
+    if (t1 !== "all" && t1 !== "unrated" && t1 !== "high" && t1 !== "owned") {
+      t1 = "all"; t2 = "all"; t3 = "all";
+      sessionStorage.setItem("ptx_t1", t1);
+      sessionStorage.setItem("ptx_t2", t2);
+      sessionStorage.setItem("ptx_t3", t3);
+      syncChips();
+    }
+    syncThemeChips();
+    applyFilters();
+  });
+});
+
+document.querySelectorAll("#themeFernSub .theme-sub-chip").forEach(btn => {
+  btn.addEventListener("click", () => {
+    activeTheme = "fern";
+    activeThemeSub = btn.dataset.tsub;
+    sessionStorage.setItem("ptx_theme", activeTheme);
+    sessionStorage.setItem("ptx_tsub", activeThemeSub);
+    syncThemeChips();
+    applyFilters();
+  });
+});
+
+updateThemeCounts();
+syncThemeChips();
+
+
 
 let remoteScores = {};
 
@@ -576,6 +704,10 @@ function applyFilters() {
       if (card.dataset.group !== t1) ok = false;
       else if (t2 !== 'all' && card.dataset.family !== t2) ok = false;
       else if (t3 !== 'all' && card.dataset.genus !== t3) ok = false;
+    }
+    if (ok && activeTheme !== "all") {
+      if (card.dataset.theme !== activeTheme) ok = false;
+      else if (activeTheme === "fern" && activeThemeSub !== "all" && card.dataset.tsub !== activeThemeSub) ok = false;
     }
     if (ok && searchQuery && !(card.dataset.search || '').includes(searchQuery)) ok = false;
     card.classList.toggle('hidden', !ok);
