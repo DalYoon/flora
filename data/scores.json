@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-20T08:30:00+09:00",
+  "updated_at": "2026-12-20T12:25:00+09:00",
   "scale": 10,
   "buy_threshold": 7,
   "scores": {
@@ -167,6 +167,17 @@
     "strophocactus-wittii": 9,
     "woodwardia-orientalis": 7,
     "xanthorrhoea": 8,
-    "yucca-rostrata": 8
-  }
+    "yucca-rostrata": 8,
+    "pachypodium-brevicaule": 5,
+    "aztekium-ritteri": 5,
+    "ariocarpus-retusus": 7,
+    "geohintonia-mexicana": 4,
+    "euphorbia-abdelkuri": 8,
+    "tillandsia-tectorum": 8,
+    "deuterocohnia-brevifolia": 10,
+    "hechtia-glomerata": 6,
+    "dudleya-brittonii": 9,
+    "sinningia-leucotricha": 8
+  },
+  "purchase_intent_min": 7
 }
