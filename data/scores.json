@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-20T12:25:00+09:00",
+  "updated_at": "2026-12-21T19:15:00+09:00",
   "scale": 10,
   "buy_threshold": 7,
   "scores": {
@@ -177,7 +177,9 @@
     "deuterocohnia-brevifolia": 10,
     "hechtia-glomerata": 6,
     "dudleya-brittonii": 9,
-    "sinningia-leucotricha": 8
+    "sinningia-leucotricha": 8,
+    "hoya-imbricata": 9,
+    "pterisanthes-sp-batman": 8
   },
   "purchase_intent_min": 7
 }
