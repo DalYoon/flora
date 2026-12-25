@@ -307,6 +307,16 @@ html, body {
     .theme-sub-chip { border: 1px solid #cbd5e1; background: #fff; color: #475569; font-size: 12px; font-weight: 600; padding: 4px 9px; border-radius: 999px; cursor: pointer; }
     .theme-sub-chip.active { background: #14b8a6; border-color: #14b8a6; color: #fff; }
     .theme-chip .cnt, .theme-sub-chip .cnt { opacity: 0.72; font-weight: 500; margin-left: 3px; font-size: 11px; }
+    .score-bar-wrap { margin-bottom: 4px; padding: 9px 10px; background: var(--card); border: 1px solid rgba(148,163,184,0.35); border-radius: 12px; }
+    .score-bar-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 6px; }
+    .score-label { font-size: 11px; font-weight: 700; color: var(--quiet); letter-spacing: 0.02em; }
+    .score-active-info { font-size: 11px; font-weight: 600; color: var(--key); }
+    .score-chips { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; padding-bottom: 1px; }
+    .score-chips::-webkit-scrollbar { display: none; }
+    .score-chip { flex: 0 0 auto; border: none; background: var(--fill); color: var(--quiet); font-family: inherit; font-size: 12px; font-weight: 600; padding: 5px 10px; border-radius: 999px; cursor: pointer; transition: transform 120ms ease-out, background 120ms ease-out, color 120ms ease-out; }
+    .score-chip:active { transform: scale(0.96); }
+    .score-chip.active { background: var(--key); color: var(--on-key); }
+    .score-chip .cnt { opacity: 0.72; font-weight: 500; margin-left: 3px; font-size: 11px; }
   </style>
 </head>
 <body>
@@ -345,6 +355,23 @@ html, body {
         <button type="button" class="theme-sub-chip" data-tsub="platy">박쥐란<span class="cnt" data-tsub-cnt="platy"></span></button>
         <button type="button" class="theme-sub-chip" data-tsub="epiphyte">착생·개미<span class="cnt" data-tsub-cnt="epiphyte"></span></button>
         <button type="button" class="theme-sub-chip" data-tsub="other-fern">기타 고사리<span class="cnt" data-tsub-cnt="other-fern"></span></button>
+      </div>
+    </div>
+    <div class="score-bar-wrap" id="scoreFilterWrap">
+      <div class="score-bar-head">
+        <div class="score-label">최소 점수 필터</div>
+        <div class="score-active-info" id="scoreActiveInfo">전체 점수</div>
+      </div>
+      <div class="score-chips" id="scoreFilterBar">
+        <button type="button" class="score-chip active" data-min-score="0">전체</button>
+        <button type="button" class="score-chip" data-min-score="10">10점<span class="cnt" data-score-cnt="10"></span></button>
+        <button type="button" class="score-chip" data-min-score="9">9점+<span class="cnt" data-score-cnt="9"></span></button>
+        <button type="button" class="score-chip" data-min-score="8">8점+<span class="cnt" data-score-cnt="8"></span></button>
+        <button type="button" class="score-chip" data-min-score="7">7점+<span class="cnt" data-score-cnt="7"></span></button>
+        <button type="button" class="score-chip" data-min-score="6">6점+<span class="cnt" data-score-cnt="6"></span></button>
+        <button type="button" class="score-chip" data-min-score="5">5점+<span class="cnt" data-score-cnt="5"></span></button>
+        <button type="button" class="score-chip" data-min-score="4">4점+<span class="cnt" data-score-cnt="4"></span></button>
+        <button type="button" class="score-chip" data-min-score="1">평가됨<span class="cnt" data-score-cnt="1"></span></button>
       </div>
     </div>
     <div class="filters-scroll" id="t1Bar"><button type="button" class="chip active" data-t1="all">전체</button><button type="button" class="chip" data-t1="unrated">미평가</button><button type="button" class="chip" data-t1="high">7점+ 구매의지</button><button type="button" class="chip owned-chip" data-t1="owned">보유 중</button><button type="button" class="chip" data-t1="fern">양치식물</button><button type="button" class="chip" data-t1="lyco">석송식물</button><button type="button" class="chip" data-t1="angio">속씨식물</button></div>
@@ -497,6 +524,9 @@ let searchQuery = '';
 
 let activeTheme = sessionStorage.getItem("ptx_theme") || "all";
 let activeThemeSub = sessionStorage.getItem("ptx_tsub") || "all";
+let minScore = Number(sessionStorage.getItem("ptx_min_score") || "0");
+if (!Number.isFinite(minScore) || minScore < 0 || minScore > 10) minScore = 0;
+const scoreFilterChips = Array.from(document.querySelectorAll('#scoreFilterBar .score-chip'));
 
 const TREE_FERN_IDS = new Set([
   "blechnum-cycadifolia", "blechnum-obtusatum", "blechnum-buchtienii",
@@ -669,6 +699,34 @@ function syncCardButtons(card) {
   });
 }
 
+function updateScoreFilterCounts() {
+  const counts = { 1: 0, 4: 0, 5: 0, 6: 0, 7: 0, 8: 0, 9: 0, 10: 0 };
+  for (const card of cards) {
+    const r = getRating(card.dataset.id);
+    if (r <= 0) continue;
+    for (const k of [1, 4, 5, 6, 7, 8, 9, 10]) {
+      if (r >= k) counts[k]++;
+    }
+  }
+  document.querySelectorAll('[data-score-cnt]').forEach(el => {
+    const k = Number(el.dataset.scoreCnt);
+    el.textContent = ' ' + (counts[k] || 0);
+  });
+}
+
+function syncScoreChips() {
+  scoreFilterChips.forEach(c => {
+    c.classList.toggle('active', Number(c.dataset.minScore) === minScore);
+  });
+  const info = document.getElementById('scoreActiveInfo');
+  if (info) {
+    if (minScore === 0) info.textContent = '전체 점수';
+    else if (minScore === 10) info.textContent = '10점만 표시';
+    else if (minScore === 1) info.textContent = '평가된 종만';
+    else info.textContent = `${minScore}점 이상 표시`;
+  }
+}
+
 function updateStats() {
   let rated = 0, sum = 0, high = 0;
   for (const card of cards) {
@@ -685,6 +743,7 @@ function updateStats() {
   document.getElementById('avgScore').textContent = rated ? (sum / rated).toFixed(1) : '-';
   const pct = cards.length ? (rated / cards.length) * 100 : 0;
   document.getElementById('progressFill').style.width = pct.toFixed(1) + '%';
+  updateScoreFilterCounts();
 }
 
 function syncChips() {
@@ -713,6 +772,7 @@ function applyFilters() {
       if (card.dataset.theme !== activeTheme) ok = false;
       else if (activeTheme === "fern" && activeThemeSub !== "all" && card.dataset.tsub !== activeThemeSub) ok = false;
     }
+    if (ok && minScore > 0 && r < minScore) ok = false;
     if (ok && searchQuery && !(card.dataset.search || '').includes(searchQuery)) ok = false;
     card.classList.toggle('hidden', !ok);
     if (ok) {
@@ -733,10 +793,28 @@ function applyFilters() {
 
 t1Chips.forEach(c => c.addEventListener('click', () => {
   t1 = c.dataset.t1; t2 = 'all'; t3 = 'all';
+  if (t1 === 'unrated' && minScore > 0) {
+    minScore = 0;
+    sessionStorage.setItem('ptx_min_score', '0');
+    syncScoreChips();
+  }
   sessionStorage.setItem('ptx_t1', t1);
   sessionStorage.setItem('ptx_t2', 'all');
   sessionStorage.setItem('ptx_t3', 'all');
   syncChips(); applyFilters();
+}));
+
+scoreFilterChips.forEach(c => c.addEventListener('click', () => {
+  minScore = Number(c.dataset.minScore);
+  sessionStorage.setItem('ptx_min_score', String(minScore));
+  if (minScore > 0 && (t1 === 'unrated' || t1 === 'high')) {
+    t1 = 'all'; t2 = 'all'; t3 = 'all';
+    sessionStorage.setItem('ptx_t1', t1);
+    sessionStorage.setItem('ptx_t2', 'all');
+    sessionStorage.setItem('ptx_t3', 'all');
+    syncChips();
+  }
+  syncScoreChips(); applyFilters();
 }));
 t2Chips.forEach(c => c.addEventListener('click', () => {
   t2 = c.dataset.t2; t3 = 'all';
@@ -774,6 +852,7 @@ document.getElementById('searchInput').addEventListener('input', (e) => {
 });
 
 syncChips();
+syncScoreChips();
 updateStats();
 applyFilters();
 
